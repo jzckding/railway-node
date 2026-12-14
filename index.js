@@ -8,7 +8,7 @@ function link(host,name){
 }
 const server=http.createServer((req,res)=>{
   if(req.url==='/'){res.writeHead(200,{'Content-Type':'text/plain'});return res.end('ok');}
-  if(req.url==='/sub'){
+  if(req.url==='/sub/'+(process.env.SUB_KEY||'__none__')){
     const nodes=[];
     if(process.env.NODE_HOST)nodes.push(link(process.env.NODE_HOST,process.env.NODE_NAME||'节点'));
     if(process.env.PEER_HOST)nodes.push(link(process.env.PEER_HOST,process.env.PEER_NAME||'节点2'));
